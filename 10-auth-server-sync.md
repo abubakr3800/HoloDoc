@@ -1,36 +1,56 @@
 # 10 — Login, server and sync
 
-## Login (authorization code with PKCE)
-1. App creates `state`, `nonce`, `code_verifier` and saves them.
-2. Opens the account center in the system browser.
-3. Browser returns to `holoforgexr://callback` (`DeepLinkManifest.cs` adds the intent filter; `Application.deepLinkActivated` receives it).
-4. App checks `state`, sends code and verifier to `token.php`, which adds the client secret.
-5. App checks `aud`, `iss`, `nonce`; stores the refresh token.
-6. Offline start is allowed with a stored session; `invalid_grant` or Logout ends it.
+## Login — OAuth 2.0 Authorization Code + PKCE (implemented)
+Implemented in `Assets/Holoforge/Runtime/Auth/OidcAuth.cs`, `AuthGate.cs`, and `Assets/Holoforge/Editor/DeepLinkManifest.cs`:
 
-Client registration: redirect `holoforgexr://callback`, post-logout `holoforgexr://logout`, scopes `openid profile email offline_access`. Set `Issuer`, `ClientId`, `TokenProxy` in `OidcAuth.cs`. The account center must advertise `S256` in `code_challenge_methods_supported`.
+1. `OidcAuth.Login()` fetches `/.well-known/openid-configuration`, generates cryptographic `state`, `nonce`, and `code_verifier`, and persists them to `PlayerPrefs` (so the session survives if Quest pauses/kills the app while the browser is open).
+2. Opens the account center in the system browser with `code_challenge_method=S256`.
+3. Browser redirects back to `holoforgexr://callback` (`DeepLinkManifest.cs` sets `launchMode="singleTask"` and adds the `VIEW`/`DEFAULT`/`BROWSABLE` intent filter during Android Gradle export; `AuthGate` listens to `Application.deepLinkActivated` and checks `Application.absoluteURL`).
+4. `OidcAuth.Callback()` validates `state`, posts `code` + `code_verifier` to `token.php`, which adds the confidential client secret server-side.
+5. Validates `aud`, `iss`, and `nonce` claims on the ID token; stores `auth.refresh` and `auth.name`.
+6. On launch, `AuthGate` calls `OidcAuth.Refresh()`. **Offline start preserves the session**; only an `invalid_grant` response or explicit `Logout()` clears tokens.
 
-## Security requirements
-- No secret in the APK. The config file stays outside the web root and out of Git.
-- HTTPS with a trusted certificate.
-- Encrypt tokens with an Android Keystore key before release.
-- Rate-limit `token.php` and code redemption; keep audit logs.
-- Remove `.env` files before sharing project archives; rotate any that were shared.
+### Current configured endpoints (`OidcAuth.cs`)
+| Setting | Current value |
+|---|---|
+| `Issuer` | `https://accounts.shortcircuit.company` |
+| `ClientId` | `TwRbhr31SDK6M08N3gzeSA` (public PKCE client id; no secret in APK) |
+| `TokenProxy` | `https://shortcircuit.company/holologin/token.php` |
+| `Redirect` | `holoforgexr://callback` (post-logout: `holoforgexr://logout`) |
+| `Scope` | `openid profile email offline_access` |
 
-## Projects and codes
+### `Login.unity` stage & `IntroBackdrop`
+- Menu `11` (`LoginSceneTools.cs`) creates `Assets/Holoforge/Login/Login.unity` with `LoginScreen`, `Logo`, `Title`, `Backdrop` (`IntroBackdrop`), and `Buttons` (`LoginButton`, `SkipButton`, `Status`).
+- If `Login.unity` is not in Build Settings, `AuthGate` builds a procedural fallback login panel with `IntroBackdrop`.
+- `IntroBackdrop` supports animated turning rings, a static `Texture2D`, an animated GIF (`*.gif.bytes` decoded purely in C# by `GifReader.cs`), or a **360° equirectangular** image, GIF, or `VideoClip` sphere with adjustable `turn360`.
+- `SkipButton` and the `Enter` key shortcut are compiled/active **only inside the Unity Editor**.
+
+## Runtime 3D model sync (`ModelStore.cs` — implemented)
+`Assets/Holoforge/Runtime/Corridor/ModelStore.cs` already syncs GLB objects at runtime from the live `holologin/` server (full PHP contract in **[17 — Web API & `.hfpack` contract](17-web-api-and-hfpack-contract.md)**):
+- Endpoint: `https://shortcircuit.company/holologin/models/`
+- Calls `GET list.php` (**currently unauthenticated** `glob('*.glb')`), expects a JSON array of `{ "name": "...", "size": 12345 }`.
+- Server-side uploads go through `models/upload.php` (password + CSRF protected, GLB 2.0 header check, 200 MB cap). **Cleanup:** remove `models/hash.php` from production web roots and consolidate duplicate `models/search/*`.
+- Downloads missing or size-changed `.glb` files to `Application.persistentDataPath/models/` via `DownloadHandlerFile` + atomic `.tmp` swap (guards against concurrent `Sync()` calls).
+- Caches one `GLTFast.GltfImport` per local file path so multiple placed copies share meshes and textures.
+- Counts triangles on load: disables shadows above `20,000` triangles, displays `(heavy)` warning above `30,000`, and enables `enableInstancing` on all materials.
+
+## Security status & hardening checklist
+- **No client secret in the APK:** kept in `token.php` config outside the web root and out of Git.
+- **HTTPS required** for IdP, `token.php`, and model hosting.
+- **Planned fixes & architecture blueprint:** see **[16 — Security, encryption & offline auth](16-security-encryption-and-offline-access.md)** for:
+  - Non-blocking instant **offline launch** (fixing the current up-to-20 s startup timeout in `AuthGate`/`OidcAuth`).
+  - Token lifetime tracking + background **online verification** + **project-level block/revocation detection** without false offline lockouts.
+  - **`.hfe` AES-256-GCM encryption** (Android Keystore-wrapped CEK) for downloaded GLB object models and cached room bundles — decrypted in RAM only (`glTFast.LoadGltfBinary`).
+  - Encrypted local last-state persistence (`*.state.hfe`) with optional server upload (`baseRevision` + `409` handling).
+- **Server-side:** rate-limit `token.php` and code redemption; keep audit logs; remove `.env` files before sharing archives.
+
+## Planned project & edit sync API (not yet implemented in `Assets/`)
 | Endpoint | Purpose |
 |---|---|
 | `GET /vr/projects` | projects assigned to the user |
 | `POST /vr/redeem {code, deviceId}` | single-use code, returns a device token for one project |
-| `GET /vr/projects/{id}/package` | download with `ETag` and range support |
-| `POST /vr/projects/{id}/edits {baseRevision, edits}` | upload |
+| `GET /vr/projects/{id}/package` | download `.hfpack` with `ETag` and range support |
+| `POST /vr/projects/{id}/edits {baseRevision, edits}` | upload edit log |
 
-Codes are short-lived, single use, without look-alike characters, and marked used only after the download is confirmed. A downloaded project cannot be withdrawn from a headset that never reconnects; use an expiring licence if that matters.
-
-## Package
-`.hfpack` = zip of `manifest.json` (format, version, units, size and SHA-256 per file), `scene.json` (the plan) and `environment.glb`. `HfPack.Read` verifies hashes. Hashes detect damage, not forgery: add a server signature over the manifest.
-
-The web app needs a **Publish** action that uploads the package and records the revision.
-
-## Upload and conflicts
-Send the edit log, not the project. The server rejects a stale `baseRevision` with 409; the app then shows the newer revision and lets the user re-apply. Uploaded edits arrive as a proposal that someone approves on the web. Validate every edit server side (ids exist, values in range).
+- **Package format (`.hfpack`):** zip containing `manifest.json` (format, version, size & SHA-256 per file), `scene.json`, and optional `environment.glb`. Currently imported in the Editor by `HfpackImporter.cs` (menu `14`) without hash/signature verification yet.
+- **Conflicts:** send the edit log, not the whole project; server rejects stale `baseRevision` with `409`; uploaded edits arrive as a proposal for approval on the web.

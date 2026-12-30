@@ -1,6 +1,23 @@
 # 05 — Core C# library
 
-No `UnityEngine` reference. Compiles as C# 9 for .NET Standard 2.1 and runs outside Unity.
+This document covers **both**:
+1. **Zero-Unity / Core-adjacent code already in `Assets/`** (`GifReader.cs` and the Gate G1 JS kernel host `KernelHost.cs` / `KernelBenchmark.cs`).
+2. **Planned pure C# `Core/` library** (no `UnityEngine` reference, C# 9 / .NET Standard 2.1) kept below as the target specification for extracting photometry, wall cutting, portals, edits, and `.hfpack` verification out of Unity.
+
+## Currently implemented in `Assets/`
+| File | Path | Unity dependency | Responsibility |
+|---|---|---|---|
+| `GifReader.cs` | `Assets/Holoforge/Runtime/Auth/GifReader.cs` | **None** | Pure C# animated GIF + LZW decoder (RGBA frames, disposal modes 2/3, interlacing, transparency, max 2048 px, max 120 frames). Used by `IntroBackdrop.cs`. |
+| `KernelHost.cs` | `Assets/Holoforge/Runtime/KernelHost.cs` | `Puerts` + `Resources.Load` | Hosts `plan-kernel.js` + `hf-bridge.js` inside QuickJS; string-only boundary (`HFB.*` calls). |
+| `KernelBenchmark.cs` | `Assets/Holoforge/Runtime/KernelBenchmark.cs` | `MonoBehaviour`, `Newtonsoft.Json` | Gate G1 benchmark: runs `sample()` (3 rooms) or `grid(6, 5)` (30 rooms), measures `boot`, `build`, `transfer`, and `mesh` ms, flips Z and triangle winding, displays timings in VR. |
+
+> **Current status of `.hfpack` and wall cutting:** Today `.hfpack` reading and polygon floor/ceiling ear clipping + wall cutting live inside the **Editor** script `Assets/Holoforge/Editor/HfpackImporter.cs` (using `System.IO.Compression.ZipArchive` and `Newtonsoft.Json.Linq`). Extracting them into a pure C# `Holoforge.Core` assembly (`No Engine References`) is planned when runtime project loading is implemented.
+
+---
+
+## Planned target library (`src/Core/` — reference specification)
+
+> *Not yet moved into `Assets/Holoforge/Core/`.* Compiles as C# 9 for .NET Standard 2.1 and runs outside Unity.
 
 ```
 dotnet run --project src/CoreTests
@@ -20,7 +37,7 @@ In Unity: copy the `.cs` files into `Assets/Holoforge/Core` with an assembly def
 ## Formula
 `E = I(γ, C) · cos(incidence) / d²` summed over unoccluded fixtures. Example: 1000 cd straight down from 2 m gives 250 lux.
 
-## Source
+## Reference Source
 
 ### `src/Core/Vec3.cs`
 

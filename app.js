@@ -15,7 +15,185 @@
           lang: "en",
           tag: "INDEX",
           description: "Master index of all Holoforge XR docs and gate rules."
+        }
+      ]
+    },
+    {
+      id: "architecture",
+      title: "Architecture & Planning",
+      collapsed: false,
+      items: [
+        {
+          id: "01-product-and-architecture",
+          title: "Product & Architecture",
+          path: "01-product-and-architecture.md",
+          lang: "en",
+          tag: "01",
+          description: "What is implemented, what is planned and how the layers connect."
         },
+        {
+          id: "04-unity-vs-code",
+          title: "Roles & Responsibilities",
+          path: "04-unity-vs-code.md",
+          lang: "en",
+          tag: "04",
+          description: "Split between pure C#, Unity C#, Editor, server/web, and art."
+        },
+        {
+          id: "13-work-plan",
+          title: "Work Plan & Milestones",
+          path: "13-work-plan.md",
+          lang: "en",
+          tag: "13",
+          description: "Current progress against milestones and remaining tasks."
+        }
+      ]
+    },
+    {
+      id: "setup",
+      title: "Environment & Setup",
+      collapsed: false,
+      items: [
+        {
+          id: "02-environment-and-dependencies",
+          title: "Environment & Dependencies",
+          path: "02-environment-and-dependencies.md",
+          lang: "en",
+          tag: "02",
+          description: "Tools, Unity packages and code-confirmed libraries."
+        },
+        {
+          id: "03-unity-project-setup",
+          title: "Unity Project Setup",
+          path: "03-unity-project-setup.md",
+          lang: "en",
+          tag: "03",
+          description: "Editor setup, Assets/ layout and menu commands 1-20."
+        }
+      ]
+    },
+    {
+      id: "systems",
+      title: "Core Systems",
+      collapsed: false,
+      items: [
+        {
+          id: "07-world-rooms",
+          title: "World, Rooms & Portals",
+          path: "07-world-rooms.md",
+          lang: "en",
+          tag: "07",
+          description: "Multi-scene rooms, doors, .hfpack import, ProjectBuilder and exteriors."
+        },
+        {
+          id: "08-lighting",
+          title: "Lighting & Photometry",
+          path: "08-lighting.md",
+          lang: "en",
+          tag: "08",
+          description: "The three lighting paths (LampMarker, SiteLights, FacadeSystem) and IES plans."
+        },
+        {
+          id: "09-interaction-ui",
+          title: "Interaction, Controls & UI",
+          path: "09-interaction-ui.md",
+          lang: "en",
+          tag: "09",
+          description: "Controls, locomotion, grabbing, menu pages and editing tools."
+        },
+        {
+          id: "10-auth-server-sync",
+          title: "Auth, Server & Sync",
+          path: "10-auth-server-sync.md",
+          lang: "en",
+          tag: "10",
+          description: "OIDC PKCE login, AuthGate, deep links and ModelStore GLB sync."
+        },
+        {
+          id: "11-content-pipeline",
+          title: "Content Pipeline",
+          path: "11-content-pipeline.md",
+          lang: "en",
+          tag: "11",
+          description: ".hfpack import, large GLB/FBX sites, floors, skies and trees."
+        },
+        {
+          id: "12-performance-testing",
+          title: "Performance & Testing",
+          path: "12-performance-testing.md",
+          lang: "en",
+          tag: "12",
+          description: "Implemented optimizations, Quest 3 budgets and release checks."
+        }
+      ]
+    },
+    {
+      id: "code-reference",
+      title: "Code Reference",
+      collapsed: false,
+      items: [
+        {
+          id: "05-core-csharp",
+          title: "Core C# Library",
+          path: "05-core-csharp.md",
+          lang: "en",
+          tag: "05",
+          description: "Current kernel code and the planned pure C# Core."
+        },
+        {
+          id: "06-unity-csharp",
+          title: "Unity C# & Server Layer",
+          path: "06-unity-csharp.md",
+          lang: "en",
+          tag: "06",
+          description: "Implemented Runtime/Editor architecture and target references."
+        },
+        {
+          id: "14-code-and-scene-map",
+          title: "Code & Scene Map",
+          path: "14-code-and-scene-map.md",
+          lang: "en",
+          tag: "14",
+          description: "Every .cs script and .unity example scene path."
+        }
+      ]
+    },
+    {
+      id: "rendering-security-web",
+      title: "Performance, Security & Web",
+      collapsed: false,
+      items: [
+        {
+          id: "15-rendering-limits-and-optimization",
+          title: "Rendering, Speed & Limits",
+          path: "15-rendering-limits-and-optimization.md",
+          lang: "en",
+          tag: "15",
+          description: "Web to Unity scene building, optimization playbooks and Quest 3 limits."
+        },
+        {
+          id: "16-security-encryption-and-offline-access",
+          title: "Security & Offline Access",
+          path: "16-security-encryption-and-offline-access.md",
+          lang: "en",
+          tag: "16",
+          description: "Encrypted .hfe cache, server save/upload and offline-first auth."
+        },
+        {
+          id: "17-web-api-and-hfpack-contract",
+          title: "Web API & .hfpack Contract",
+          path: "17-web-api-and-hfpack-contract.md",
+          lang: "en",
+          tag: "17",
+          description: "Live holologin PHP scripts, .hfpack v1 and api-php endpoints (under deployment)."
+        }
+      ]
+    },
+    {
+      id: "archive",
+      title: "Archive (older docs)",
+      collapsed: true,
+      items: [
         {
           id: "current-status",
           title: "Current Status & Rebuild Plan",
@@ -39,146 +217,7 @@
           lang: "en",
           tag: "GUIDE",
           description: "How to build the corridor test scene and use hand/controller controls."
-        }
-      ]
-    },
-    {
-      id: "architecture",
-      title: "Architecture & Planning",
-      collapsed: false,
-      items: [
-        {
-          id: "01-product-and-architecture",
-          title: "Product & Architecture",
-          path: "01-product-and-architecture.md",
-          lang: "en",
-          tag: "01",
-          description: "What is being built, system components, app layers, and key rules."
         },
-        {
-          id: "04-unity-vs-code",
-          title: "Roles & Responsibilities",
-          path: "04-unity-vs-code.md",
-          lang: "en",
-          tag: "04",
-          description: "Split between pure C#, Unity C#, Editor, server/web, and art."
-        },
-        {
-          id: "13-work-plan",
-          title: "Work Plan & Milestones",
-          path: "13-work-plan.md",
-          lang: "en",
-          tag: "13",
-          description: "Tasks T01–T20, roles, dependencies, milestones, and working agreement."
-        }
-      ]
-    },
-    {
-      id: "setup",
-      title: "Environment & Setup",
-      collapsed: false,
-      items: [
-        {
-          id: "02-environment-and-dependencies",
-          title: "Environment & Dependencies",
-          path: "02-environment-and-dependencies.md",
-          lang: "en",
-          tag: "02",
-          description: "Tools, Unity packages, and web/server libraries."
-        },
-        {
-          id: "03-unity-project-setup",
-          title: "Unity Project Setup",
-          path: "03-unity-project-setup.md",
-          lang: "en",
-          tag: "03",
-          description: "Editor setup steps, repository layout, build/install, and common errors."
-        }
-      ]
-    },
-    {
-      id: "systems",
-      title: "Core Systems",
-      collapsed: false,
-      items: [
-        {
-          id: "07-world-rooms",
-          title: "World, Rooms & Portals",
-          path: "07-world-rooms.md",
-          lang: "en",
-          tag: "07",
-          description: "Data-to-geometry, Gate G1, scenes per room, portals, doors, stairs, exterior."
-        },
-        {
-          id: "08-lighting",
-          title: "Lighting & Photometry",
-          path: "08-lighting.md",
-          lang: "en",
-          tag: "08",
-          description: "IES profiles, calibration, URP limits, baking tiers, Gate G2, shadows, CCT."
-        },
-        {
-          id: "09-interaction-ui",
-          title: "Interaction, Controls & UI",
-          path: "09-interaction-ui.md",
-          lang: "en",
-          tag: "09",
-          description: "Hands/controllers, tools, collision, gravity, menu, brand, and mixed reality."
-        },
-        {
-          id: "10-auth-server-sync",
-          title: "Auth, Server & Sync",
-          path: "10-auth-server-sync.md",
-          lang: "en",
-          tag: "10",
-          description: "OAuth PKCE login, security, API endpoints, .hfpack format, and conflict handling."
-        },
-        {
-          id: "11-content-pipeline",
-          title: "Content Pipeline",
-          path: "11-content-pipeline.md",
-          lang: "en",
-          tag: "11",
-          description: "DWG to headset, facade photos, Blender export, budgets, and runtime assets."
-        },
-        {
-          id: "12-performance-testing",
-          title: "Performance & Testing",
-          path: "12-performance-testing.md",
-          lang: "en",
-          tag: "12",
-          description: "Quest 3 budgets, optimization techniques, test levels, and release checklist."
-        }
-      ]
-    },
-    {
-      id: "code-reference",
-      title: "Code Reference",
-      collapsed: false,
-      items: [
-        {
-          id: "05-core-csharp",
-          title: "Core C# Library",
-          path: "05-core-csharp.md",
-          lang: "en",
-          tag: "05",
-          description: "Pure .NET Standard 2.1 source code (no Unity dependency)."
-        },
-        {
-          id: "06-unity-csharp",
-          title: "Unity C# & Server Layer",
-          path: "06-unity-csharp.md",
-          lang: "en",
-          tag: "06",
-          description: "Reference Unity Editor/Runtime scripts and PHP token proxy."
-        }
-      ]
-    },
-    {
-      id: "arabic-originals",
-      title: "Original Arabic Archive",
-      collapsed: true,
-      items: [
         {
           id: "ar-full-doc",
           title: "Full Documentation (AR)",
@@ -304,7 +343,7 @@
       label.textContent = "Live .md";
     } else {
       els.loadModeBadge.classList.add("is-bundle");
-      els.loadModeBadge.title = "Loaded from offline docs-bundle.js (file:// safe). Run sync-docs-bundle.ps1 after editing .md files.";
+      els.loadModeBadge.title = "Loaded from offline docs-bundle.js (file:// safe). Run build-bundle.py after editing .md files.";
       label.textContent = "Offline Bundle";
     }
   }
@@ -335,7 +374,7 @@
       return text;
     }
 
-    throw new Error(`Could not load "${doc.path}". Serve docs/ over HTTP or run sync-docs-bundle.ps1.`);
+    throw new Error(`Could not load "${doc.path}". Serve docs/ over HTTP or run build-bundle.py.`);
   }
 
   // ===== Lightweight Single-Pass Syntax Highlighter =====
@@ -458,7 +497,7 @@
       let r = row.trim();
       if (r.startsWith("|")) r = r.slice(1);
       if (r.endsWith("|")) r = r.slice(0, -1);
-      return r.split("|").map((cell) => cell.trim());
+      return r.split(/(?<!\\)\|/).map((cell) => cell.replace(/\\\|/g, "|").trim());
     }
 
     function isTableSeparator(line) {
@@ -466,6 +505,8 @@
       return /^\|?[\s:-]+\|[\s|:-]*$/.test(t) && t.includes("-");
     }
 
+    const LIST_ITEM = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+    let taskCount = 0;
     let i = 0;
     while (i < lines.length) {
       const line = lines[i];
@@ -541,8 +582,11 @@
           qLines.push(lines[i].replace(/^\s*>\s?/, ""));
           i++;
         }
+        const note = (qLines[0] || "").match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/i);
+        if (note) qLines.shift();
         const qHtml = renderMarkdown(qLines.join("\n"), currentDoc).html;
-        html.push(`<blockquote>${qHtml}</blockquote>`);
+        const label = note ? `<div class="callout-title">${note[1].toUpperCase()}</div>` : "";
+        html.push(`<blockquote>${label}${qHtml}</blockquote>`);
         continue;
       }
 
@@ -570,40 +614,55 @@
         continue;
       }
 
-      // Unordered list (with GFM task checkboxes)
-      if (/^\s*[-*+]\s+/.test(line)) {
-        const items = [];
-        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
-          const itemText = lines[i].replace(/^\s*[-*+]\s+/, "");
-          const taskMatch = itemText.match(/^\[([ xX])\]\s+([\s\S]*)$/);
-          if (taskMatch) {
-            const checked = taskMatch[1].toLowerCase() === "x" ? " checked" : "";
-            const key = `hf-check-${currentDoc.id}-${items.length}`;
-            items.push(
-              `<li class="task-item"><input type="checkbox" data-check-key="${key}"${checked} />` +
-              `<span>${renderInline(taskMatch[2])}</span></li>`
-            );
+      // Lists (nested, with GFM task checkboxes)
+      if (LIST_ITEM.test(line)) {
+        const entries = [];
+        while (i < lines.length) {
+          const m = lines[i].match(LIST_ITEM);
+          if (m) {
+            entries.push({ indent: m[1].length, ordered: /\d/.test(m[2]), text: m[3] });
+          } else if (/^\s{2,}\S/.test(lines[i]) && !/^\s*```/.test(lines[i])) {
+            entries[entries.length - 1].text += " " + lines[i].trim();
           } else {
-            items.push(`<li>${renderInline(itemText)}</li>`);
+            break;
           }
           i++;
         }
-        html.push(`<ul>${items.join("")}</ul>`);
-        continue;
-      }
 
-      // Ordered list
-      if (/^\s*\d+[.)]\s+/.test(line)) {
-        const items = [];
-        while (i < lines.length && (/^\s*\d+[.)]\s+/.test(lines[i]) || /^\s{2,}\S/.test(lines[i]))) {
-          if (/^\s*\d+[.)]\s+/.test(lines[i])) {
-            items.push(lines[i].replace(/^\s*\d+[.)]\s+/, ""));
-          } else if (items.length > 0) {
-            items[items.length - 1] += " " + lines[i].trim();
+        const build = (pos) => {
+          const { indent, ordered } = entries[pos];
+          const tag = ordered ? "ol" : "ul";
+          let out = `<${tag}>`;
+          while (pos < entries.length && entries[pos].indent >= indent) {
+            if (entries[pos].indent === indent && entries[pos].ordered !== ordered) break;
+            const text = entries[pos].text;
+            const task = text.match(/^\[([ xX])\]\s+([\s\S]*)$/);
+            let body = renderInline(text);
+            let cls = "";
+            if (task) {
+              const checked = task[1].toLowerCase() === "x" ? " checked" : "";
+              const key = `hf-check-${currentDoc.id}-${taskCount++}`;
+              cls = ` class="task-item"`;
+              body = `<input type="checkbox" data-check-key="${key}"${checked} /><span>${renderInline(task[2])}</span>`;
+            }
+            pos++;
+            let children = "";
+            while (pos < entries.length && entries[pos].indent > indent) {
+              const sub = build(pos);
+              children += sub.html;
+              pos = sub.pos;
+            }
+            out += `<li${cls}>${body}${children}</li>`;
           }
-          i++;
+          return { html: `${out}</${tag}>`, pos };
+        };
+
+        let pos = 0;
+        while (pos < entries.length) {
+          const list = build(pos);
+          html.push(list.html);
+          pos = list.pos;
         }
-        html.push(`<ol>${items.map((t) => `<li>${renderInline(t)}</li>`).join("")}</ol>`);
         continue;
       }
 
@@ -642,11 +701,17 @@
     try {
       window.mermaid.initialize({
         startOnLoad: false,
-        theme: isDark ? "dark" : "default",
+        theme: "base",
         securityLevel: "loose",
-        themeVariables: isDark
-          ? { primaryColor: "#1d1d22", primaryBorderColor: "#eb1b26", lineColor: "#8e8e98", primaryTextColor: "#f0f0f3" }
-          : undefined
+        themeVariables: {
+          fontFamily: "Poppins, sans-serif",
+          primaryColor: isDark ? "#141414" : "#ffffff",
+          primaryTextColor: isDark ? "#f0f0f0" : "#000000",
+          primaryBorderColor: "#eb1b26",
+          secondaryColor: isDark ? "#0a0a0a" : "#f5f5f5",
+          tertiaryColor: isDark ? "#0a0a0a" : "#f5f5f5",
+          lineColor: isDark ? "#888888" : "#666666"
+        }
       });
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
